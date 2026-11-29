@@ -1,12 +1,17 @@
 """Remove non-essential pauses from a mono 48 kHz f32 voice-over (approved settings, 2026-11-29).
-usage: python3 -I tighten.py in48.f32 out48.f32 map.json
-Gaps quieter than -27 dB lasting >= 0.12 s are cut, keeping 45 ms on each side; 10 ms crossfades.
+usage: python3 -I tighten.py in48.f32 out48.f32 map.json [abs_db=-27] [local_offset_db=9]
+(noisy rooms: raise abs_db, e.g. -24; the local offset keeps soft speech safe)
+Gaps quieter than ABS dB and OFF dB under the local voice level, lasting >= 0.12 s, are cut, keeping 45 ms on each side; 10 ms crossfades.
 Always re-transcribe the result to prove no word was lost."""
 import numpy as np, json, sys
 SR=48000; inp,outp,mapp=sys.argv[1:4]
+ABS=float(sys.argv[4]) if len(sys.argv)>4 else -27.0; OFF=float(sys.argv[5]) if len(sys.argv)>5 else 9.0
 a=np.fromfile(inp,dtype=np.float32); h=480; n=len(a)//h
 db=20*np.log10(np.sqrt((a[:n*h].reshape(n,h)**2).mean(1))+1e-9); db=np.convolve(db,np.ones(3)/3,'same')
-sil=db<-27; runs=[]; i=0
+# adaptive threshold: a frame is silence only if it is below ABS dB AND OFF dB under the local voice level
+# (80th percentile within +-1 s), so softly spoken words are never treated as pauses
+loc=np.array([np.percentile(db[max(0,k-100):k+100],80) for k in range(n)])
+sil=(db<ABS)&(db<loc-OFF); runs=[]; i=0
 while i<n:
     if sil[i]:
         j=i

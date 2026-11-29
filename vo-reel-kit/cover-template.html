@@ -18,7 +18,7 @@ svg{overflow:visible}
 <script>
 const V=new URLSearchParams(location.search).get('v')||'light';
 const U=new URLSearchParams(location.search);
-// Text slots (pass as URL params). Defaults = the approved 2026-11-29 cover.
+// Text slots (pass as URL params; fs = light headline size in px, lower it for long headlines). Defaults = the approved 2026-11-29 cover.
 const Q={kicker:U.get('kicker')||'شهر من غير جيم',h1:U.get('h1')||'عضلاتك',h2:U.get('h2')||'راحت؟',
   bt:U.get('bt')||'DAY',bn:U.get('bn')||'30',bb:U.get('bb')||'NO GYM',tag:U.get('tag')||'30 DAYS · NO GYM'};
 
@@ -53,7 +53,7 @@ if(L){
   <div class="abs ar" style="left:0;width:1080px;top:70px;text-align:center">
     <div style="display:inline-block;background:#0B0C0B;color:${lime};border-radius:999px;padding:6px 40px;font-size:54px;font-weight:800">${Q.kicker}</div>
   </div>
-  <div class="abs ar" style="left:0;width:1080px;top:215px;text-align:center;font-weight:900;font-size:132px;line-height:1.25;white-space:nowrap;color:${ink}">${Q.h1} <span style="display:inline-block;background:${lime};line-height:1.15;padding:0 22px 14px;border-radius:22px">${Q.h2}</span></div>
+  <div class="abs ar" style="left:0;width:1080px;top:215px;text-align:center;font-weight:900;font-size:${U.get("fs")||132}px;line-height:1.25;white-space:nowrap;color:${ink}">${Q.h1} <span style="display:inline-block;background:${lime};line-height:1.15;padding:0 22px 14px;border-radius:22px">${Q.h2}</span></div>
   <svg class="abs" width="400" height="800" viewBox="0 0 400 800" style="left:340px;top:470px;transform:scale(0.8);transform-origin:50% 0">${figure('split')}</svg>
   <div class="abs" style="left:70px;top:520px;width:190px;height:200px;border-radius:30px;background:#0B0C0B;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 20px 50px rgba(0,0,0,.18)">
     <div class="en" style="color:#8A9088;font-size:20px">${Q.bt}</div><div class="en" style="color:${lime};font-size:96px;letter-spacing:0;line-height:1">${Q.bn}</div><div class="en" style="color:#8A9088;font-size:18px">${Q.bb}</div></div>

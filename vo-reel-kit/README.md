@@ -6,7 +6,7 @@ Reusable pipeline behind the approved reel "شهر من غير جيم" (v2). It 
 |---|---|
 | 0. Fonts | `sh fetch_fonts.sh` (Cairo + Inter) and symlink `fonts/` next to the HTML |
 | 1. Voice | download the m4a from the creator's Drive link → `ffmpeg -i vo.m4a -ac 1 -ar 48000 -f f32le vo48.f32` |
-| 2. Cut pauses | `python3 -I tighten.py vo48.f32 vo_tight.f32 map.json` (−27 dB, gaps ≥ 0.12 s, keep 45 ms each side) → wav + 16 kHz f32 |
+| 2. Cut pauses | `python3 -I tighten.py vo48.f32 vo_tight.f32 map.json [-27] [9]` (gaps ≥ 0.12 s below −27 dB **and** 9 dB under the local voice level, keep 45 ms each side; noisy room → `-24`). Trim any trailing room noise first. → wav + 16 kHz f32 |
 | 3. Transcribe | `wenv/bin/python -I asr.py large-v3 vo_tight16.f32 asr.json prompt.txt` twice (with the corrected transcript as prompt, and with an empty prompt). Verify unclear words on the ORIGINAL audio with crops; ask the creator, never guess. |
 | 4. Word timing | write `transcript.txt` (exact spoken words, spelling fixed only) → `python3 -I wordalign.py` → `words.json` → `words.js` |
 | 5. Animate | copy `engine-template.html` → `reel.html`; one scene per idea, every scene starts on a spoken word; fast, playful motion |
