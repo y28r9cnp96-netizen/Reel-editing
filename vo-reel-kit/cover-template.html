@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ar"><head><meta charset="utf-8">
+<!-- EL COACH reel cover — APPROVED SIZE 1080x1920 (Instagram Reels cover). The design lives in the centre 1080x1350 block
+     (top 285px), so it is fully inside the 3:4 profile-grid crop (1080x1440, y 240-1680). ?v=light (preferred) | ?v=dark.
+     The muscle figure is the example visual: replace it with a visual for each new topic. -->
+<link rel="stylesheet" href="fonts/g.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden}
+#o{position:relative;width:1080px;height:1920px;overflow:hidden}
+#c{position:absolute;left:0;top:285px;width:1080px;height:1350px;overflow:visible;font-family:'Cairo',sans-serif}
+#bg{position:absolute;left:0;top:0}
+.abs{position:absolute}.ar{direction:rtl;unicode-bidi:isolate}
+.en{direction:ltr;font-family:'Inter',sans-serif;letter-spacing:.16em;text-transform:uppercase;font-weight:800}
+svg{overflow:visible}
+</style></head><body>
+<div id="o"><svg id="bg" width="1080" height="1920"></svg><div id="c"></div></div>
+<script>
+const V=new URLSearchParams(location.search).get('v')||'light';
+const U=new URLSearchParams(location.search);
+// Text slots (pass as URL params). Defaults = the approved 2026-11-29 cover.
+const Q={kicker:U.get('kicker')||'شهر من غير جيم',h1:U.get('h1')||'عضلاتك',h2:U.get('h2')||'راحت؟',
+  bt:U.get('bt')||'DAY',bn:U.get('bn')||'30',bb:U.get('bb')||'NO GYM',tag:U.get('tag')||'30 DAYS · NO GYM'};
+
+const L=V==='light';
+const C=document.getElementById('c');
+const ink=L?'#0B0C0B':'#F3F5EF', bg=L?'#F3F4EE':'#0A0B0A', line=L?'#E3E5DC':'#1a1d19', lime='#C8FF2E', limeD='#9ACD00';
+document.getElementById('o').style.background=bg; document.getElementById('bg').innerHTML=`<defs><pattern id="gp0" width="90" height="90" patternUnits="userSpaceOnUse" x="0" y="15"><path d="M90 0H0V90" fill="none" stroke="${line}" stroke-width="2"/></pattern></defs><rect width="1080" height="1920" fill="url(#gp0)"/>`;
+const M=[[158,154,38,16,12],[242,154,38,16,-12],[110,190,36,32,-20],[290,190,36,32,20],[158,222,44,34,8],[242,222,44,34,-8],
+[182,275,18,21,0],[218,275,18,21,0],[182,321,18,21,0],[218,321,18,21,0],[182,367,18,21,0],[218,367,18,21,0],[140,320,14,46,8],[260,320,14,46,-8],
+[86,262,24,50,10],[314,262,24,50,-10],[72,368,18,50,6],[328,368,18,50,-6],[166,540,36,92,4],[234,540,36,92,-4],[164,690,22,56,2],[236,690,22,56,-2]];
+const body='M178 118 L222 118 L232 140 C290 146 322 160 336 200 C350 240 346 300 346 340 L340 440 L318 446 L310 330 L300 300 L292 420 L270 450 L258 760 L212 770 L204 520 L196 520 L188 770 L142 760 L130 450 L108 420 L100 300 L90 330 L82 446 L60 440 L54 340 C54 300 50 240 64 200 C78 160 110 146 168 140Z';
+const head='M200 18 C232 18 246 44 244 72 C242 104 226 122 200 122 C174 122 158 104 156 72 C154 44 168 18 200 18Z';
+function figure(mode){ // mode: 'split' | 'shrink'
+  let s=`<defs><radialGradient id="mg" cx="45%" cy="35%" r="70%"><stop offset="0" stop-color="#E4FF8A"/><stop offset=".55" stop-color="#C8FF2E"/><stop offset="1" stop-color="#8DBF00"/></radialGradient>
+   <clipPath id="lh"><rect x="0" y="0" width="200" height="800"/></clipPath><clipPath id="rh"><rect x="200" y="0" width="200" height="800"/></clipPath></defs>`;
+  const bodyFill=L?'#1b1f1a':'#1b1f1a';
+  s+=`<path d="${head}" fill="${bodyFill}"/><path d="${body}" fill="${bodyFill}"/>`;
+  if(mode==='split'){
+    s+=`<g clip-path="url(#rh)">`+M.map(m=>`<ellipse cx="${m[0]}" cy="${m[1]}" rx="${m[2]}" ry="${m[3]}" transform="rotate(${m[4]} ${m[0]} ${m[1]})" fill="url(#mg)" stroke="#0A0B0A" stroke-width="3"/>`).join('')+`</g>`;
+    s+=`<g clip-path="url(#lh)">`+M.map(m=>`<ellipse cx="${m[0]}" cy="${m[1]}" rx="${m[2]*0.62}" ry="${m[3]*0.82}" transform="rotate(${m[4]} ${m[0]} ${m[1]})" fill="#4a5048" stroke="#0A0B0A" stroke-width="3"/>`).join('')
+      +M.map(m=>`<ellipse cx="${m[0]}" cy="${m[1]}" rx="${m[2]}" ry="${m[3]}" transform="rotate(${m[4]} ${m[0]} ${m[1]})" fill="none" stroke="${lime}" stroke-width="2.5" stroke-dasharray="6 6"/>`).join('')+`</g>`;
+    s+=`<line x1="200" y1="-10" x2="200" y2="790" stroke="${lime}" stroke-width="4" stroke-dasharray="10 10"/>`;
+  } else {
+    s+=M.map(m=>`<ellipse cx="${m[0]}" cy="${m[1]}" rx="${m[2]*0.8}" ry="${m[3]*0.92}" transform="rotate(${m[4]} ${m[0]} ${m[1]})" fill="url(#mg)" stroke="#0A0B0A" stroke-width="3"/>`).join('');
+  }
+  return s;
+}
+if(L){
+  C.innerHTML=`
+  <svg class="abs" width="1080" height="1350"><defs><pattern id="gp" width="90" height="90" patternUnits="userSpaceOnUse"><path d="M90 0H0V90" fill="none" stroke="${line}" stroke-width="2"/></pattern></defs>
+   <circle cx="540" cy="830" r="350" fill="none" stroke="${lime}" stroke-width="22"/><circle cx="540" cy="830" r="300" fill="${lime}" opacity=".18"/></svg>
+  <div class="abs ar" style="left:0;width:1080px;top:70px;text-align:center">
+    <div style="display:inline-block;background:#0B0C0B;color:${lime};border-radius:999px;padding:6px 40px;font-size:54px;font-weight:800">${Q.kicker}</div>
+  </div>
+  <div class="abs ar" style="left:0;width:1080px;top:215px;text-align:center;font-weight:900;font-size:132px;line-height:1.25;white-space:nowrap;color:${ink}">${Q.h1} <span style="display:inline-block;background:${lime};line-height:1.15;padding:0 22px 14px;border-radius:22px">${Q.h2}</span></div>
+  <svg class="abs" width="400" height="800" viewBox="0 0 400 800" style="left:340px;top:470px;transform:scale(0.8);transform-origin:50% 0">${figure('split')}</svg>
+  <div class="abs" style="left:70px;top:520px;width:190px;height:200px;border-radius:30px;background:#0B0C0B;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 20px 50px rgba(0,0,0,.18)">
+    <div class="en" style="color:#8A9088;font-size:20px">${Q.bt}</div><div class="en" style="color:${lime};font-size:96px;letter-spacing:0;line-height:1">${Q.bn}</div><div class="en" style="color:#8A9088;font-size:18px">${Q.bb}</div></div>
+  <div class="abs en" style="left:0;width:1080px;bottom:40px;text-align:center;font-size:28px;color:${ink}">EL COACH</div>`;
+} else {
+  C.innerHTML=`
+  <svg class="abs" width="1080" height="1350"><defs><pattern id="gp" width="90" height="90" patternUnits="userSpaceOnUse"><path d="M90 0H0V90" fill="none" stroke="${line}" stroke-width="2"/></pattern>
+   <radialGradient id="gl" cx="50%" cy="45%" r="55%"><stop offset="0" stop-color="${lime}" stop-opacity=".22"/><stop offset="1" stop-color="${lime}" stop-opacity="0"/></radialGradient></defs>
+   <circle cx="540" cy="480" r="560" fill="url(#gl)"/>
+   <circle cx="540" cy="480" r="300" fill="none" stroke="#1f241d" stroke-width="22"/>
+   <circle cx="540" cy="480" r="300" fill="none" stroke="${lime}" stroke-width="22" transform="rotate(-90 540 480)"/>
+   ${Array.from({length:30},(_,i)=>{const a=i/30*Math.PI*2-Math.PI/2;return `<circle cx="${540+340*Math.cos(a)}" cy="${480+340*Math.sin(a)}" r="8" fill="${i<30?'#FF5A4E':'#333'}" opacity=".85"/>`}).join('')}
+  </svg>
+  <svg class="abs" width="400" height="800" viewBox="0 0 400 800" style="left:340px;top:250px;transform:scale(0.58);transform-origin:50% 0;width:400px">${figure('split')}</svg>
+  <div class="abs" style="left:0;width:1080px;top:90px;text-align:center"><span class="en" style="font-size:24px;color:#8A9088">${Q.tag}</span></div>
+  <div class="abs ar" style="left:0;width:1080px;top:860px;text-align:center;font-weight:900;font-size:144px;line-height:1.2;white-space:nowrap;color:${ink}">${Q.h1} <span style="color:${lime}">${Q.h2}</span></div>
+  <div class="abs ar" style="left:0;width:1080px;top:1080px;text-align:center"><span style="font-size:54px;font-weight:800;color:#cfd3cb">${Q.kicker}</span></div>
+  <div class="abs en" style="left:0;width:1080px;bottom:40px;text-align:center;font-size:28px;color:${lime}">EL COACH</div>`;
+}
+</script></body></html>

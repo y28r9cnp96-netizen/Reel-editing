@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ar">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="fonts/g.css">
+<style>
+:root{--bg:#0A0B0A;--ink:#F3F5EF;--mute:#8A9088;--lime:#C8FF2E;--neg:#FF5A4E;--water:#DDE7EA}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;background:var(--bg);overflow:hidden}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:var(--bg);font-family:'Cairo',sans-serif;color:var(--ink)}
+.abs{position:absolute}
+.ar{direction:rtl;font-family:'Cairo',sans-serif;unicode-bidi:isolate}
+.en{direction:ltr;font-family:'Inter',sans-serif;letter-spacing:.14em;text-transform:uppercase;font-weight:800}
+.ctr{left:0;width:1080px;text-align:center}
+.card{background:linear-gradient(180deg,#171a16,#101210);border:2px solid #252924;border-radius:34px;box-shadow:0 30px 80px rgba(0,0,0,.55)}
+.card.lime{border-color:var(--lime);box-shadow:0 0 0 1px rgba(200,255,46,.15),0 0 60px rgba(200,255,46,.10),0 30px 80px rgba(0,0,0,.55)}
+.pill{display:inline-flex;align-items:center;gap:14px;border-radius:999px;padding:10px 26px;border:2px solid #2c312b;background:#121411}
+.lime-t{color:var(--lime)} .neg-t{color:var(--neg)} .mute-t{color:var(--mute)}
+.sc{position:absolute;left:0;top:0;width:1080px;height:1920px;opacity:0}
+.hl{font-weight:900;line-height:1.2}
+svg{overflow:visible}
+</style>
+</head>
+<body>
+<div id="stage">
+  <svg class="abs" width="1080" height="1920" style="left:0;top:0">
+    <defs>
+      <pattern id="gp" width="90" height="90" patternUnits="userSpaceOnUse"><path d="M90 0H0V90" fill="none" stroke="#1a1d19" stroke-width="2"/></pattern>
+      <radialGradient id="glow" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="#C8FF2E" stop-opacity=".10"/><stop offset="1" stop-color="#C8FF2E" stop-opacity="0"/></radialGradient>
+      <radialGradient id="vig" cx="50%" cy="50%" r="75%"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".75"/></radialGradient>
+      <radialGradient id="musG" cx="45%" cy="35%" r="70%"><stop offset="0" stop-color="#E4FF8A"/><stop offset=".55" stop-color="#C8FF2E"/><stop offset="1" stop-color="#8DBF00"/></radialGradient>
+      <radialGradient id="fibG" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#1c2416"/><stop offset="1" stop-color="#131810"/></radialGradient>
+      <pattern id="hatchN" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="22" height="22" fill="#FF5A4E" fill-opacity=".22"/><rect width="9" height="22" fill="#FF5A4E" fill-opacity=".9"/></pattern>
+    </defs>
+    <g id="gridg"><rect x="-200" y="-200" width="1480" height="2320" fill="url(#gp)"/></g>
+    <circle id="glowc" cx="540" cy="760" r="900" fill="url(#glow)"/>
+  </svg>
+
+  <div id="chap" class="abs ctr" style="top:150px">
+    <div class="pill"><span class="en" style="font-size:22px;color:var(--lime)">EL COACH</span>
+      <span style="width:8px;height:8px;border-radius:9px;background:#3a4039;display:inline-block"></span>
+      <span id="chapT" class="en" style="font-size:22px;color:#cfd3cb">01</span></div>
+  </div>
+
+    <!-- ===== scenes go here: one <div class="sc" id="sN"> per idea; headlines use class "abs ctr ar hl" ===== -->
+  <div id="s1" class="sc">
+    <div id="h1" class="abs ctr ar hl" style="top:270px;font-size:100px">عنوان <span class="lime-t">المشهد</span></div>
+  </div>
+
+  <div id="cap" class="abs ctr ar" style="top:1410px;height:130px;font-weight:800;font-size:68px;line-height:130px;white-space:nowrap"></div>
+  <svg class="abs" width="1080" height="1920" style="left:0;top:0;pointer-events:none"><rect width="1080" height="1920" fill="url(#vig)"/></svg>
+</div>
+
+<script src="words.js"></script>
+<script>
+/* EL COACH voice-over reel engine (approved 2026-11-29). Everything is a pure function of t (seconds) -> deterministic frames.
+   words.js sets window.WORDS = [{w,s,e}, ...] from wordalign.py.  Safe area: keep graphics between y=260 and y=1360; captions sit at y=1410. */
+const W=window.WORDS, $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)), P=(t,a,d)=>cl((t-a)/d);
+const eo=x=>1-Math.pow(1-x,3), eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const eb=x=>{const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+const lerp=(a,b,x)=>a+(b-a)*x, ws=i=>W[i].s, we=i=>W[i].e;
+function env(t,a,b,fi=.35,fo=.35){return Math.min(eo(P(t,a,fi)),1-eio(P(t,b-fo,fo)))}
+function T(el,o,x=0,y=0,s=1,r=0){o=cl(o);el.style.opacity=o.toFixed(3);el.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px) scale(${s.toFixed(4)}) rotate(${r.toFixed(2)}deg)`;el.style.visibility=o<=0.001?'hidden':'visible'}
+function H(id,t,a,b,dy=-30){ if(t<a-0.01||t>b+0.01){T($(id),0);return;}
+  const ki=eb(P(t,a,0.26)), ko=eio(P(t,b-0.14,0.14));
+  T($(id), Math.min(cl(P(t,a,0.1)),1-ko), Math.sin(P(t,a,0.26)*Math.PI)*0, (1-cl(ki))*70 - ko*50, (0.82+0.18*ki)*(1-0.06*ko), (1-cl(ki))*-3);}
+const NS='http://www.w3.org/2000/svg';
+function sv(tag,at,p){const e=document.createElementNS(NS,tag);for(const k in at)e.setAttribute(k,at[k]);p&&p.appendChild(e);return e}
+function div(h,st,p){const d=document.createElement('div');d.innerHTML=h;d.style.cssText=st;p&&p.appendChild(d);return d}
+
+/* scene windows — start each scene on a word: [ws(firstWordIndex)-0.05, ws(nextSceneFirstWord)-0.05] */
+const S1=[0, 3], END=[3, 999];
+const DUR=END[0]+2.3; window.DUR=DUR;
+
+/* captions: phrases of word indices [a,b] (<= ~5 words, split at punctuation); every spoken word must appear exactly once */
+const phrases=[];
+const cap=$('cap');
+function caption(t){
+  let idx=-1;
+  for(let k=0;k<phrases.length;k++){const [a,b]=phrases[k],nx=phrases[k+1];
+    const s0=ws(a)-0.06, e0=nx?Math.min(ws(nx[0])-0.06,we(b)+0.5):we(b)+0.5; if(t>=s0&&t<e0){idx=k;break;}}
+  if(idx<0){cap.innerHTML='';return;}
+  const [a,b]=phrases[idx]; let h='';
+  for(let i=a;i<=b;i++){const tx=W[i].w, on=t>=ws(i)-0.04;
+    if(!on){h+=`<span style="opacity:0">${tx}</span> `;continue;}
+    const k=eb(P(t,ws(i)-0.04,0.18)), endA=i<b?ws(i+1)-0.04:we(b)+0.5;
+    h+=`<span style="display:inline-block;color:${t<endA?'#C8FF2E':'#F3F5EF'};opacity:${cl(k*1.6).toFixed(3)};transform:translateY(${((1-k)*26).toFixed(1)}px) scale(${(0.7+0.3*k).toFixed(3)});text-shadow:0 6px 24px rgba(0,0,0,.8)">${tx}</span> `;}
+  cap.innerHTML=h;
+}
+
+const SC=[S1,END].map(x=>x[0]);
+function render(t){
+  {let st=0; for(const v of SC) if(t>=v) st=v; const k=P(t,st,0.32); const z=1+0.05*(1-eo(k)); const sh=(1-eo(k))*Math.sin(k*40)*6;
+   $('stage').style.transform=`translate(${sh.toFixed(1)}px,0) scale(${z.toFixed(4)})`;}            // camera punch on scene change
+  $('gridg').setAttribute('transform',`translate(${(Math.sin(t*0.21)*30).toFixed(1)},${(-t*14%90).toFixed(1)})`);
+  $('glowc').setAttribute('cx',(540+Math.sin(t*0.4)*140).toFixed(1));
+  $('chapT').textContent='01';
+  T($('s1'),env(t,S1[0],S1[1],0.14,0.16)); H('h1',t,S1[0],S1[1]);
+  caption(t); cap.style.opacity=t>=END[0]?0:1;
+}
+window.render=render; render(0);
+</script>
+</body>
+</html>
