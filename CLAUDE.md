@@ -40,3 +40,14 @@ Reference: **reel-1102 v2** — Adam transformation, HDR (`deliveries/v2/final_r
 - Music: a low, licensed bed under the voice on every reel (voice ≥ 18 dB above it; credit in the caption). Never invent or rewrite the creator's Arabic. Never overwrite `deliveries/`, `releases/` or approved masters.
 - Report only measured results; unverified = UNKNOWN. Audio is never "approved" until the creator has listened.
 - No paid services, global config changes or new packages without approval.
+
+## 🎙️ Voice-over animated reels — standing creator instructions (2026-11-29, apply from the next reel)
+Format: fully animated 9:16 reel built on the creator's recorded voice-over (no footage). The creator's own words in Egyptian Arabic override any written script.
+1. **Source** — the voice-over comes from the Google Drive folder the creator links. Download it, transcribe it word by word, and treat the recording as the master. If it can't be accessed, say so immediately.
+2. **Captions = exactly what was said** — word-level timing (faster-whisper large-v3 in a scratch venv, approved 2026-11-23). Fix only spelling of ASR errors and verify every unclear word against the original audio across several runs. **Never guess**: ask the creator about any word that stays unclear. Watch for ASR hallucinations at the end of clips (e.g. «اشتركوا في القناة» where the audio is silent).
+3. **Cut the pauses hard** — remove every pause/hesitation that isn't important to the delivery. Keep only short natural breaths and pauses that are clearly intentional and dramatic. Never cut into words. Re-transcribe the cut audio to prove no word was lost.
+4. **SFX quieter** — sound effects were too loud on the 2026-11-29 reel. Mix them noticeably lower (~6 dB below that reel's level), always clearly under the voice. No music unless the creator asks for it (they add music themselves).
+5. **Animation: faster, slicker, more playful** — quick, energetic motion: elements that run, bounce, snap and play. Fast cuts between beats, no static moments or dead frames, while staying clean and premium. Every visual still explains what is being said.
+6. **Brand** — near-black + lime (#C8FF2E) + off-white, Cairo (Arabic) / Inter (English) as used so far, "EL COACH" as a text wordmark (no logo file available — never invent one).
+7. **Covers** when asked: two separate 4:5 designs (light preferred + dark), minimal, short Arabic headline, spell-checked.
+8. Deliver the MP4 + covers; report measured QA (frames, black/freeze check, LUFS/peak, A/V offset). Audio is not approved until the creator listens.
