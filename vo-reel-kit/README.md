@@ -19,3 +19,9 @@ Reusable pipeline behind the approved reel "شهر من غير جيم" (v2). It 
 - SFX mixed at `volume=0.35` (about −6 dB vs the first version), always well under the voice. No music unless asked.
 - Captions: word by word, spoken word in lime #C8FF2E, ≤ ~5 words per line, y = 1410; graphics between y = 260 and 1360.
 - **Cover size: 1080×1920 (Instagram Reels cover).** The design sits in the centre 1080×1350 block, so it is fully visible in the 3:4 profile-grid crop. Light version preferred; dark on request.
+
+**Footage + behind-the-subject text (iPhone HLG HDR)** — approved 2026-12-02
+- Mattes: `wenv/bin/python -I seg_matte.py <tonemapped-proxy-frames> <out> isnet-general-use` (rembg, approved; birefnet runs out of memory here). Proxies are tone-mapped for analysis only and never delivered.
+- Base: footage only cropped/zoomed/scaled in 10-bit (`select` by frame, `scale eval=frame` + `crop`), black between clips, ffv1 intermediate.
+- Graphics: two Chromium passes with transparent background (`?layer=front`, `?layer=behind`). `comp_hlg.py` masks the behind layer with the body matte, converts sRGB graphics to BT.2020 HLG (white at ~75 %), and streams yuva444p10le to `overlay=format=yuv420p10` → x265 Main10, HLG tags.
+- QA: the graphic-free footage must match the base (mean Y identical; only encoder noise).

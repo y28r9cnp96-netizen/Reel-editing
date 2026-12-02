@@ -32,8 +32,11 @@ for i,w in enumerate(mine):
 # interpolate missing
 for i,o in enumerate(out):
     if o['s'] is None:
-        p=max(k for k in range(i) if out[k]['s'] is not None); q=min(k for k in range(i+1,len(out)) if out[k]['s'] is not None)
-        o['s']=round(out[p]['e']+(out[q]['s']-out[p]['e'])*(i-p)/(q-p),2); o['e']=out[q]['s']
+        prev=[k for k in range(i) if out[k]['s'] is not None]; nxt=[k for k in range(i+1,len(out)) if out[k]['s'] is not None]
+        pe=out[prev[-1]]['e'] if prev else 0.0; p=prev[-1] if prev else -1
+        if nxt: q=nxt[0]; qs=out[q]['s']
+        else: q=len(out); qs=pe+0.35*(q-p)
+        o['s']=round(pe+(qs-pe)*(i-p)/(q-p),2); o['e']=round(qs,2)
 # fix first word start (whisper puts 0): find onset
 a=np.fromfile('vo_tight16.f32',dtype=np.float32); h=160; n=len(a)//h
 db=20*np.log10(np.sqrt((a[:n*h].reshape(n,h)**2).mean(1))+1e-9); db=np.convolve(db,np.ones(3)/3,'same')
