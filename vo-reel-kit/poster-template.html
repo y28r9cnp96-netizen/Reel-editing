@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ar"><head><meta charset="utf-8">
+<!-- EL COACH exercise poster — APPROVED STYLE (2026-12-03). 1080x1920, light background, minimal:
+     ONLY the exercise name in ENGLISH (big, key word on a lime block) + a pose illustration with the WORKING MUSCLE
+     highlighted in lime (short English muscle label) + "EL COACH". No Arabic steps, no cards, no extra text.
+     Add a new exercise as a new key in DATA (title + draw()), render with: node shot_poster.js <key> out.png -->
+<link rel="stylesheet" href="fonts/g.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#F3F4EE}
+#c{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:'Cairo',sans-serif;color:#0B0C0B}
+.abs{position:absolute}.ar{direction:rtl;unicode-bidi:isolate}
+.en{direction:ltr;font-family:'Inter',sans-serif;letter-spacing:.16em;text-transform:uppercase;font-weight:800}
+.ctr{left:0;width:1080px;text-align:center}
+svg{overflow:visible}
+.step{display:flex;flex-direction:row-reverse;align-items:center;gap:22px;margin-bottom:22px}
+.num{flex:none;width:68px;height:68px;border-radius:50%;background:#0B0C0B;color:#C8FF2E;display:flex;align-items:center;justify-content:center;font:900 34px Inter}
+.st{font-size:40px;font-weight:800;line-height:1.35;text-align:right}
+.mcard{background:#0B0C0B;border-radius:34px;padding:24px 28px;color:#F3F5EF;display:flex;flex-direction:row-reverse;align-items:center;gap:22px}
+</style></head><body>
+<div id="c">
+  <svg class="abs" width="1080" height="1920" style="left:0;top:0"><defs><pattern id="gp" width="90" height="90" patternUnits="userSpaceOnUse"><path d="M90 0H0V90" fill="none" stroke="#E3E5DC" stroke-width="2"/></pattern></defs><rect width="1080" height="1920" fill="url(#gp)"/></svg>
+  <div id="title" class="abs ctr" style="top:430px;font-family:Inter,sans-serif;font-weight:900;font-size:150px;line-height:1;letter-spacing:.02em;white-space:nowrap"></div>
+
+  <!-- pose visual -->
+  <svg class="abs" width="960" height="520" style="left:60px;top:700px">
+    <rect x="0" y="0" width="960" height="520" rx="260" fill="#C8FF2E" opacity=".2"/>
+    <rect x="9" y="9" width="942" height="502" rx="251" fill="none" stroke="#C8FF2E" stroke-width="18"/>
+    <g id="pose" transform="translate(30,40)"></g>
+  </svg>
+
+  <div class="abs en ctr" style="top:1300px;font-size:30px">EL COACH</div>
+</div>
+<script>
+const EX=new URLSearchParams(location.search).get('ex')||'plank';
+const NS='http://www.w3.org/2000/svg';
+function sv(tag,at,p){const e=document.createElementNS(NS,tag);for(const k in at)e.setAttribute(k,at[k]);p&&p.appendChild(e);return e}
+const INK='#1b1f1a', LIME='#C8FF2E';
+const pose=document.getElementById('pose');
+function limb(x1,y1,x2,y2,w,c=INK){sv('line',{x1,y1,x2,y2,stroke:c,'stroke-width':w,'stroke-linecap':'round'},pose)}
+function glow(cx,cy,rx,ry,rot,op=1){sv('ellipse',{cx,cy,rx,ry,transform:`rotate(${rot} ${cx} ${cy})`,fill:LIME,stroke:'#0B0C0B','stroke-width':4,opacity:op},pose)}
+function label(x,y,txt,anchor='middle'){const t=sv('text',{x,y,fill:'#0B0C0B','font-family':'Inter','font-weight':800,'font-size':20,'text-anchor':anchor,'letter-spacing':3},pose);t.textContent=txt}
+
+/* mini anatomy figure (front or back) with highlighted target muscles */
+const mini=document.getElementById('mini');
+function miniFig(back,hi){
+  sv('path',{d:'M200 18 C232 18 246 44 244 72 C242 104 226 122 200 122 C174 122 158 104 156 72 C154 44 168 18 200 18Z',fill:'#3a4039'},mini);
+  sv('path',{d:'M178 118 L222 118 L232 140 C290 146 322 160 336 200 C350 240 346 300 346 340 L340 440 L318 446 L310 330 L300 300 L292 420 L270 450 L258 760 L212 770 L204 520 L196 520 L188 770 L142 760 L130 450 L108 420 L100 300 L90 330 L82 446 L60 440 L54 340 C54 300 50 240 64 200 C78 160 110 146 168 140Z',fill:'#2a2f28'},mini);
+  const front=[['delt',110,190,36,32,-20],['delt',290,190,36,32,20],['pec',158,222,44,34,8],['pec',242,222,44,34,-8],
+    ...[0,1,2].flatMap(r=>[['abs',182,275+r*46,18,21,0],['abs',218,275+r*46,18,21,0]]),['obl',140,320,14,46,8],['obl',260,320,14,46,-8],
+    ['bi',86,262,24,50,10],['bi',314,262,24,50,-10],['quad',166,540,36,92,4],['quad',234,540,36,92,-4]];
+  const backM=[['trap',200,170,70,30,0],['rdelt',110,190,34,30,-20],['rdelt',290,190,34,30,20],['rhom',176,225,24,34,0],['rhom',224,225,24,34,0],
+    ['lat',140,290,40,80,12],['lat',260,290,40,80,-12],['low',200,360,46,30,0],['glute',170,470,44,46,0],['glute',230,470,44,46,0],
+    ['tri',86,262,22,50,10],['tri',314,262,22,50,-10],['ham',166,580,34,90,4],['ham',234,580,34,90,-4]];
+  (back?backM:front).forEach(m=>{const on=hi.includes(m[0]);sv('ellipse',{cx:m[1],cy:m[2],rx:m[3],ry:m[4],transform:`rotate(${m[5]} ${m[1]} ${m[2]})`,fill:on?LIME:'#4a5048',stroke:'#0B0C0B','stroke-width':4},mini);});
+}
+
+const DATA={
+ plank:{title:'<span style="background:#C8FF2E;display:inline-block;padding:18px 44px;border-radius:28px">PLANK</span>',sub:'FOREARM PLANK',
+  m1:'عضلات البطن (الكور)',m1en:'RECTUS &amp; TRANSVERSE ABDOMINIS',m2:'الجوانب<br>المؤخرة<br>الكتف',
+  steps:['الكوع تحت الكتف بالظبط والساعد على الأرض.','جسمك خط مستقيم من راسك لحد كعبك.','شد بطنك ومؤخرتك وما تنزّلش وسطك.','رقبتك محايدة واتنفس بشكل طبيعي.'],
+  draw(){ sv('line',{x1:40,y1:350,x2:860,y2:350,stroke:'#0B0C0B','stroke-width':6,'stroke-linecap':'round'},pose);
+    limb(700,215,380,240,64); limb(380,240,120,282,46); limb(120,282,96,330,24);
+    limb(705,220,712,330,36); limb(712,330,830,330,30);
+    sv('circle',{cx:772,cy:170,r:40,fill:INK},pose);
+    glow(545,250,150,20,4); glow(395,226,34,22,0,.55); glow(695,222,30,26,0,.55);
+    label(545,165,'CORE'); }},
+ row:{title:'DB <span style="background:#C8FF2E;display:inline-block;padding:18px 44px;border-radius:28px">ROW</span>',sub:'ONE-ARM DUMBBELL ROW',
+  m1:'الظهر العريضة (اللاتس)',m1en:'LATISSIMUS DORSI',m2:'منتصف الظهر<br>الكتف الخلفي<br>البايسبس',
+  steps:['ركبة وإيد على البنش وضهرك مفرود.','اسحب الدمبل ناحية وسطك والكوع لازق في جسمك.','اعصر لوح الكتف في آخر الحركة.','نزّل الدمبل ببطء وبتحكم.'],
+  draw(){ sv('line',{x1:40,y1:420,x2:860,y2:420,stroke:'#0B0C0B','stroke-width':6,'stroke-linecap':'round'},pose);
+    // far-side standing leg (behind the bench, lighter tone)
+    limb(505,205,600,300,44,'#5d635b'); limb(600,300,610,408,28,'#5d635b'); limb(610,408,650,412,20,'#5d635b');
+    sv('rect',{x:150,y:285,width:420,height:34,rx:12,fill:'#3a4039'},pose); sv('rect',{x:180,y:319,width:22,height:100,fill:'#3a4039'},pose); sv('rect',{x:520,y:319,width:22,height:100,fill:'#3a4039'},pose);
+    limb(500,200,470,280,46); limb(470,280,560,280,36);                                      // near knee + shin on the bench
+    limb(250,195,500,200,64);                                                                // flat back
+    limb(250,200,236,282,32);                                                                // support hand on the bench
+    sv('circle',{cx:188,cy:180,r:38,fill:INK},pose);
+    glow(385,172,118,19,1); glow(268,180,24,18,0,.6);
+    const arm=(x1,y1,x2,y2,w)=>{limb(x1,y1,x2,y2,w+6,'#E9F5C9'); limb(x1,y1,x2,y2,w,'#2d332b');};
+    arm(295,192,385,112,30); arm(385,112,372,206,26);                                        // elbow drives up and back
+    sv('ellipse',{cx:342,cy:150,rx:15,ry:38,transform:'rotate(48 342 150)',fill:LIME,opacity:.75,stroke:'#0B0C0B','stroke-width':3},pose);
+    sv('rect',{x:330,y:200,width:84,height:14,rx:6,fill:'#0B0C0B'},pose); sv('rect',{x:318,y:186,width:22,height:42,rx:6,fill:'#0B0C0B'},pose); sv('rect',{x:404,y:186,width:22,height:42,rx:6,fill:'#0B0C0B'},pose);
+    label(520,150,'LATS'); }}
+};
+const D=DATA[EX];
+document.getElementById('title').innerHTML=D.title; 
+
+
+D.draw();
+
+</script></body></html>

@@ -56,3 +56,8 @@ Format: fully animated 9:16 reel built on the creator's recorded voice-over (no 
 - **Approved reference:** «شهر من غير جيم» v2 (voice-over animated reel, 41.8 s, 1254 frames, −14.8 LUFS). MD5 of the delivered MP4: `d525d4ad40058e96358efd6cc8595214`; light cover 1080×1920: `6dc12a1c56f65c99859d361afed94f6c`. Renders are not in the repo (public); match this level on every new VO reel.
 - **Toolkit:** `vo-reel-kit/` (pause cutting, word-level ASR + alignment, deterministic HTML engine, parallel renderer, SFX bed, mix/encode/QA, cover template). Read `vo-reel-kit/README.md` and follow it for every voice-over reel. These parameters are approved: change them only when the creator asks.
 - Delivery: MP4 as a file attachment + the light cover (1080×1920). If a PDF is requested, it's a storyboard (key frames + exact caption text + QA): a video can't play inside a PDF.
+
+## 🖼️ Exercise posters — approved style (creator approval, 2026-12-03)
+- Template: `vo-reel-kit/poster-template.html` (+ `shot_poster.js`). Size 1080×1920, light background, brand lime/black.
+- **Keep it minimal**: only the exercise name **in English** (big, key word on a lime block), a pose illustration with the **working muscle highlighted in lime** (short English muscle label), and the EL COACH wordmark. No Arabic explanation, steps, cards or extra text — the creator rejected the busy version.
+- Each exercise is a separate image file. All content stays inside the centre so it also works as a Reels cover.
