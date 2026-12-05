@@ -25,3 +25,7 @@ Reusable pipeline behind the approved reel "شهر من غير جيم" (v2). It 
 - Base: footage only cropped/zoomed/scaled in 10-bit (`select` by frame, `scale eval=frame` + `crop`), black between clips, ffv1 intermediate.
 - Graphics: two Chromium passes with transparent background (`?layer=front`, `?layer=behind`). `comp_hlg.py` masks the behind layer with the body matte, converts sRGB graphics to BT.2020 HLG (white at ~75 %), and streams yuva444p10le to `overlay=format=yuv420p10` → x265 Main10, HLG tags.
 - QA: the graphic-free footage must match the base (mean Y identical; only encoder noise).
+
+**Pause removal v2 (used on «إزاي ترجع للتمرين؟ بارت 2», 2026-12-05)** — `tighten_asr.py in48.f32 asr_on_original.json out48.f32 [protect a:b,...]`.
+Cuts every real pause (long deep silences always; shorter silences only where the next word starts) and never a consonant closure inside a word.
+Always run the unprompted ASR on the result and compare with the original: if a word comes out wrong (e.g. «افتكر» → «تكرر»), protect that span and re-run.
