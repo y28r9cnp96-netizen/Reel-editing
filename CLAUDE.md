@@ -35,8 +35,26 @@ Reference: **reel-1102 v2** — Adam transformation, HDR (`deliveries/v2/final_r
 4. **Video-specific direction** — every new video gets its own creative concept from its own content, at the same quality. Never copy reel-1102's devices blindly.
 5. **Workflow** — the creator sends footage + instructions; analyse → plan → build → verify (footage unchanged, captions, audio gates) → deliver.
 
+## ✅ Confirmed working rules (creator confirmation, 2026-12-06 — supersedes older notes where they differ)
+1. **Footage** — the permanent rule above, unchanged: no colour/light/contrast/saturation/sharpness/filter/LUT/skin/AI change; HDR stays HDR;
+   if a shot looks wrong, tell the creator, never fix it unasked. Allowed: cuts, controlled zoom/reframe, captions and graphics as layers. Verify before delivery.
+2. **Edit lightly** — keep the creator's order and structure; remove only long silences (never clip a word's start or end); never change speed;
+   zoom only on strong moments; every reel gets its own concept from its own content.
+3. **Captions** — every spoken word exactly (no summary, no rewording, nothing added); Egyptian Arabic in Arabic script, English terms in English;
+   word-by-word with the spoken word in lime, fixed bottom position; flag unclear words and ask — never guess.
+4. **Graphics & identity** — black / white / lime `#C7F401` only; Cairo + IBM Plex Sans Arabic; graphics explain what he actually says
+   (MISTAKE cards, target muscle, ✓/✕, diagrams), never decoration; keep them clear of his face and key movements; no scientific claim he
+   did not make — flag anything that needs checking.
+5. **Audio** — his voice is primary, unprocessed unless necessary (e.g. heavy noise) and then say what was done; SFX subtle and only when useful;
+   audio is never "approved" until he has listened. **Music: NONE on any reel until the creator asks for music** (overrides every older music note).
+6. **Cover** — white background, short big headline (English + Arabic, e.g. «3 MISTAKES» / «بتضيّع مجهودك في الجيم») with a lime highlight,
+   text in the centre safe area so it reads in the profile grid; 1080×1920.
+7. **Delivery** — same quality as the source; report only measured results; private download page + read-back check; never overwrite a delivered
+   version (changes = V2, V3…); one-project exceptions (e.g. reel-1111's grading) never become general rules.
+8. **Storage** — never push footage, renders or the studio to this public repo; only rules text like this file.
+
 ## Hard rules (summary — full list in reel-studio/CLAUDE.md)
 - This GitHub repo is **PUBLIC**: never commit or push footage, renders, voice files, brand assets, transcripts or the studio itself unless the creator explicitly decides so.
-- Music: a low, licensed bed under the voice on every reel (voice ≥ 18 dB above it; credit in the caption). Never invent or rewrite the creator's Arabic. Never overwrite `deliveries/`, `releases/` or approved masters.
+- Music: none unless the creator asks (see rule 5 above); when he asks: low, licensed, voice ≥ 18 dB above it, credit in the caption. Never invent or rewrite the creator's Arabic. Never overwrite `deliveries/`, `releases/` or approved masters.
 - Report only measured results; unverified = UNKNOWN. Audio is never "approved" until the creator has listened.
 - No paid services, global config changes or new packages without approval.
