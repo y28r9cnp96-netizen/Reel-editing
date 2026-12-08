@@ -49,6 +49,13 @@ Reference: **reel-1102 v2** — Adam transformation, HDR (`deliveries/v2/final_r
    audio is never "approved" until he has listened. **Music: NONE on any reel until the creator asks for music** (overrides every older music note).
 6. **Cover** — white background, short big headline (English + Arabic, e.g. «3 MISTAKES» / «بتضيّع مجهودك في الجيم») with a lime highlight,
    text in the centre safe area so it reads in the profile grid; 1080×1920.
+   **Exception — NEW client transformation reels ONLY (creator, 2026-12-08):** use the fixed «NEW TRANSFORMATION» cover, plus the day count
+   when there is one (first use: «10 DAYS» for reel-1121). Design: off-white `#F3F4EE` ground with a faint square grid; «NEW» in black
+   Inter 900 above «TRANSFORMATION» in black Inter 900 on a full-width rounded lime bar; below, a thick lime ring around a pale-lime disc
+   holding a front-view body split down a dashed lime centre line — left half dark with grey muscle groups in dashed lime outlines (before),
+   right half bright lime muscle groups (after); «EL COACH» small, letter-spaced, black, under the ring; the day count as a black pill
+   («10» lime + «DAYS» white) above «NEW». Vector template: `reel-studio/templates/covers/new-transformation/` (`sh make_cover.sh <days> <out.png>`);
+   it lives with the studio, not in this public repo — if missing, ask the creator for the reference image and rebuild from this description.
 7. **Delivery** — same quality as the source; report only measured results; private download page + read-back check; never overwrite a delivered
    version (changes = V2, V3…); one-project exceptions (e.g. reel-1111's grading) never become general rules.
 8. **Storage** — never push footage, renders or the studio to this public repo; only rules text like this file.
